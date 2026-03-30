@@ -1,0 +1,10 @@
+# Virtual environment
+bin/
+lib/
+pyvenv.cfg
+CACHEDIR.TAG
+__pycache__/
+*.py[oc]
+
+# EEG subject data folders
+data/sub-*/
