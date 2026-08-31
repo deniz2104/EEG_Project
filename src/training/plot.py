@@ -1,14 +1,23 @@
+import os
+
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 import numpy as np
 
 from src.training.constants import History
 
+TRAINING_VISUALS_DIR = "src/training_visuals"
+
+def _resolve_path(save_path: str) -> str:
+    os.makedirs(TRAINING_VISUALS_DIR, exist_ok=True)
+    return os.path.join(TRAINING_VISUALS_DIR, save_path)
+
 def plot_training_curves(
     histories_ec: list[History],
     histories_eo: list[History],
     save_path: str = "training_curves.png",
 ) -> None:
+    save_path = _resolve_path(save_path)
     fig, axes = plt.subplots(2, 2, figsize=(14, 9))
     fig.suptitle("Training Curves — Train (solid) vs Val (dashed)", fontsize=13)
 
@@ -97,6 +106,7 @@ def save_overfit_summary_table(
     labels: list[str],
     save_path: str = "overfit_summary.png",
 ) -> None:
+    save_path = _resolve_path(save_path)
     columns = ["Run", "EC train", "EC val", "EC gap", "EO train", "EO val", "EO gap"]
     rows = []
     cell_colors = []
@@ -138,6 +148,7 @@ def save_performance_table(
     eo: float,
     save_path: str = "performance_summary.png",
 ) -> None:
+    save_path = _resolve_path(save_path)
     el_m, el_s = best_agg['elderly_recall']
     yo_m, yo_s = best_agg['young_recall']
     ba_m, ba_s = best_agg['balanced_acc']
